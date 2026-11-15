@@ -22,8 +22,8 @@ hl.config({
         rounding       = 10,  -- 窗口圆角
         rounding_power = 2,   -- 圆角强度
         -- 窗口透明度
-        active_opacity   = 1.0,  -- 激活窗口
-        inactive_opacity = 1.0,  -- 未激活窗口
+        active_opacity   = 0.8,  -- 激活窗口
+        inactive_opacity = 0.5,  -- 未激活窗口
         shadow = { -- 窗口阴影
             enabled      = true,
           range        = 4,
