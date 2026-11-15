@@ -1,0 +1,13 @@
+-----------------------
+----- 权限配置 -----
+-----------------------
+-- 文档：https://wiki.hypr.land/Configuring/Advanced-and-Cool/Permissions/
+-- 注意：权限修改需要重启 Hyprland 才生效，无法热重载（安全原因）
+-- hl.config({
+--   ecosystem = {
+--     enforce_permissions = true,
+--   },
+-- })
+-- hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
+-- hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
+-- hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
