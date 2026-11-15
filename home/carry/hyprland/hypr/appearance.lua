@@ -22,19 +22,20 @@ hl.config({
         rounding       = 10,  -- 窗口圆角
         rounding_power = 2,   -- 圆角强度
         -- 窗口透明度
-        active_opacity   = 0.8,  -- 激活窗口
-        inactive_opacity = 0.5,  -- 未激活窗口
+        active_opacity   = 0.9,  -- 当前聚焦窗口的不透明度（0.9 即 90% 不透明）
+        inactive_opacity = 0.5,  -- 未聚焦窗口的不透明度（更透明一些）
         shadow = { -- 窗口阴影
             enabled      = true,
-          range        = 4,
-          render_power = 3,
-          color        = 0xee1a1a1a,
+            range        = 4,
+            render_power = 3,
+            color        = 0xee1a1a1a,
         },
         blur = { -- 毛玻璃效果
             enabled   = true,
-          size      = 3,
-          passes    = 1,
-          vibrancy  = 0.1696,
+            size      = 3,
+            passes    = 1,
+            vibrancy  = 0.1696,
+            ignore_opacity = true, -- 模糊效果不再受窗口透明度影响
         },
     },
     animations = {
