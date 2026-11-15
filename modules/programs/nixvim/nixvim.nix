@@ -6,6 +6,7 @@
 {
   programs.nixvim = {
     enable = true;
+    defaultEditor = true;
 
     opts = {
       number = true; # 显示绝对行号
