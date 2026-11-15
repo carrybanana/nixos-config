@@ -10,6 +10,9 @@
     opts = {
       number = true; # 显示绝对行号
       relativenumber = true; # 同时显示相对行号（方便跳转）
+      tabstop = 4; # 一个 <Tab> 字符在屏幕上显示的宽度为 4 个空格
+      shiftwidth = 4; # 使用 >> 或 << 进行自动缩进时，移动的宽度为 4 个空格
+      expandtab = true; # 关键：将输入的 <Tab> 自动转换为空格
     };
 
     # 空格键作为 Leader
