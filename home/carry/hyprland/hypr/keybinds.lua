@@ -41,6 +41,7 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" })) -- 切换
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu)) -- 打开启动器
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- 伪平铺/伪浮动
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- 切换分割方向（仅dwindle）
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("noctalia msg panel-toggle session")) -- 打开 Noctalia 电源/会话菜单
 
 -- 方向键切换焦点
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

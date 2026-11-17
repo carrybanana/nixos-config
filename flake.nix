@@ -1,24 +1,9 @@
 {
   description = "系统配置";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/master";
-    # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # nixpkgs.url = "github:NixOS/nixpkgs/master";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-
-    niri = {
-      url = "github:YaLTeR/niri";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     home-manager = {
       url = "github:nix-community/home-manager/master";
@@ -28,6 +13,22 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
+
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
+
+    niri = {
+      url = "github:YaLTeR/niri";
+    };
+
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
     };
 
     agenix = {
@@ -47,7 +48,6 @@
 
     nixvim = {
       url = "github:nix-community/nixvim";
-      # 官方建议不要加 inputs.nixpkgs.follows，因为 NixVim 是针对特定 nixpkgs 版本测试的[citation:1]
     };
   };
 
@@ -75,17 +75,11 @@
             ./hosts/${name}/configuration.nix
             ./hosts/${name}/hardware-configuration.nix
             ./modules/default.nix
-            inputs.impermanence.nixosModules.impermanence
-            inputs.agenix.nixosModules.age
-            inputs.catppuccin.nixosModules.catppuccin
-            inputs.nixvim.nixosModules.nixvim
-
             inputs.home-manager.nixosModules.home-manager
             {
               environment.systemPackages = [
                 inputs.agenix.packages.${host.system}.agenix
               ];
-
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = {
@@ -95,6 +89,11 @@
                 imports = homeModules;
               };
             }
+            inputs.umbriel.nixosModules.default
+            inputs.agenix.nixosModules.age
+            inputs.catppuccin.nixosModules.catppuccin
+            inputs.impermanence.nixosModules.impermanence
+            inputs.nixvim.nixosModules.nixvim
 
             # 把当前 flake commit hash 写进系统，世代号旁能看到配置版本
             ({ ... }: {

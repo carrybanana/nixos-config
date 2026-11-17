@@ -2,11 +2,12 @@
 {
   # 导入模块
   imports = [
-    ./hyprland/default.nix
-    # ./niri/default.nix
     # ./cosmic.nix
     # ./gnome.nix
+    ./hyprland.nix
     ./kde-plasma.nix
+    # ./niri.nix
     ./noctalia.nix
+    ./umbriel.nix
   ];
 }

@@ -42,6 +42,12 @@ hl.config({
         enabled = true, -- 开启动画
     },
 })
+-- 让 Firefox 窗口忽略全局透明度，保持完全不透明,第一个 1.0 override 设定活动窗口的透明度为 1.0（完全不透明），并覆盖全局设置。第二个 1.0 override 设定非活动窗口的透明度也为 1.0，同样覆盖全局。
+hl.window_rule({
+    name = "firefox-full-opacity",
+    match = { class = "^(firefox)$" },
+    opacity = "1.0 override 0.9 override",
+})
 
 -- 动画曲线预设，文档：https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
 hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1}    } })
