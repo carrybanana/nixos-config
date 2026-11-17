@@ -5,6 +5,7 @@
     ./hyprland
     ./kitty
     ./niri
+    ./umbriel
     inputs.catppuccin.homeModules.catppuccin
   ];
 
