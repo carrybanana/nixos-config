@@ -54,11 +54,11 @@
         "Mod+Minus" = "window-modify-primary-extent -0.1";
         "Mod+Period" = "window-consume-right";
         "Mod+R" = "window-cycle-primary-extent";
-        "Mod+Shift+Down" = "window-move-down";
-        "Mod+Shift+H" = "column-move-left";
-        "Mod+Shift+R" = "window-cycle-primary-extent-back";
-        "Mod+Shift+Right" = "column-move-right";
         "Mod+Shift+Up" = "window-move-up";
+        "Mod+Shift+Down" = "window-move-down";
+        "Mod+Shift+Left" = "column-move-left";
+        "Mod+Shift+Right" = "column-move-right";
+        "Mod+Shift+R" = "window-cycle-primary-extent-back";
 
         # --- Windows (窗口操作) ---
         "Mod+Ctrl+F" = "window-toggle-maximize";

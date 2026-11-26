@@ -21,6 +21,17 @@
 
     # LSP：clangd 负责 C++ 智能；CMake 插件：构建、运行、调试的核心
     plugins = {
+      # ===== 新增：ToggleTerm 终端插件 =====
+      toggleterm = {
+        enable = true;
+        settings = {
+          # 终端打开方向：horizontal（横向分割）/ vertical / float / tab
+          direction = "horizontal";
+          # 横向分割时终端高度（行数）
+          size = 15;
+        };
+      };
+
       lsp = {
         enable = true;
         servers.clangd = {
@@ -77,6 +88,16 @@
             type = "lldb";
             request = "launch";
           };
+
+          # ===== 构建阶段：使用 ToggleTerm =====
+          cmake_executor = {
+            name = "toggleterm";
+          };
+
+          # ===== 运行阶段：使用 ToggleTerm（这才是解决输入问题的关键！）=====
+          cmake_runner = {
+            name = "toggleterm";
+          };
         };
       };
     };
@@ -109,6 +130,14 @@
         mode = "n";
         action = "<cmd>CMakeSelectLaunchTarget<CR>";
         options.desc = "CMake: 选择运行/调试目标";
+      }
+
+      # ===== 新增：手动开关 ToggleTerm 终端 =====
+      {
+        key = "<leader>tt";
+        mode = "n";
+        action = "<cmd>ToggleTerm<CR>";
+        options.desc = "Toggle Terminal";
       }
     ];
   };
