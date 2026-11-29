@@ -12,7 +12,7 @@
     enable = true;
     settings = {
       general.autostart = [ "noctalia" ];
-    
+
       keybinds = {
         # --- Apps (应用) ---
         "Mod+Return" = "spawn kitty";

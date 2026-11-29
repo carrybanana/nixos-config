@@ -31,6 +31,10 @@
       url = "github:hyprwm/Hyprland";
     };
 
+    denial = {
+      url = "github:denialwm/denial";
+    };
+
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -90,6 +94,7 @@
               };
             }
             inputs.umbriel.nixosModules.default
+            inputs.denial.nixosModules.default
             inputs.agenix.nixosModules.age
             inputs.catppuccin.nixosModules.catppuccin
             inputs.impermanence.nixosModules.impermanence
