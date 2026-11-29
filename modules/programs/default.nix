@@ -44,9 +44,13 @@
     llvmPackages.libllvm
     llvmPackages.libcxx
 
-    nil # Nix 语言 LSP 服务器（编辑器补全用）
-    # opencode # AI 编码助手（TUI）
     python3 # Python 解释器
+    nil # Nix 语言 LSP 服务器（编辑器补全用）
+
+    # opencode # AI 编码助手（TUI）
+    claude-code
+    codex
+    deepseek-harness
 
     # ==============================================
     # 安卓设备管理（命令行）
