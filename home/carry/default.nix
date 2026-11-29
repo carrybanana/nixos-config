@@ -18,6 +18,6 @@
   home = {
     username = "carry";
     homeDirectory = "/home/carry";
-    stateVersion = "27.05";
+    stateVersion = "26.11";
   };
 }
