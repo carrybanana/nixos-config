@@ -19,21 +19,21 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
 
-    umbriel = {
-      url = "github:noctalia-dev/umbriel/cachix";
-    };
+    # umbriel = {
+    #   url = "github:noctalia-dev/umbriel/cachix";
+    # };
 
-    niri = {
-      url = "github:YaLTeR/niri";
-    };
+    # niri = {
+    #   url = "github:YaLTeR/niri";
+    # };
 
     hyprland = {
       url = "github:hyprwm/Hyprland";
     };
 
-    denial = {
-      url = "github:denialwm/denial";
-    };
+    # denial = {
+    #   url = "github:denialwm/denial";
+    # };
 
     agenix = {
       url = "github:ryantm/agenix";
