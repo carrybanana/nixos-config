@@ -93,8 +93,8 @@
                 imports = homeModules;
               };
             }
-            inputs.umbriel.nixosModules.default
-            inputs.denial.nixosModules.default
+            # inputs.umbriel.nixosModules.default
+            # inputs.denial.nixosModules.default
             inputs.agenix.nixosModules.age
             inputs.catppuccin.nixosModules.catppuccin
             inputs.impermanence.nixosModules.impermanence
