@@ -4,8 +4,8 @@
   imports = [
     ./hyprland
     ./kitty
-    ./niri
-    ./umbriel
+    # ./niri
+    # ./umbriel
     inputs.catppuccin.homeModules.catppuccin
   ];
 
