@@ -1,6 +1,5 @@
 {
   pkgs,
-  inputs,
   ...
 }:
 
@@ -18,19 +17,13 @@
   # 启用 Hyprland 系统级模块（核心：提供会话文件、依赖）
   programs.hyprland = {
     enable = true;
-    # 使用 Flake 引入的 Hyprland 包（避免版本不一致）
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    # 同步 xdg-desktop-portal-hyprland 版本（修复剪贴板/文件选择器问题）
-    portalPackage =
-      inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-
-    #     # 启用 hyprland-plugins 插件
-    #     extraPackages = with pkgs; [
-    #       hyprland-plugins
-    #     ];
-
     withUWSM = false;
     xwayland.enable = true;
+
+    # 启用 hyprland-plugins 插件
+    # extraPackages = with pkgs; [
+    #   hyprland-plugins
+    # ];
   };
 
   environment.systemPackages = with pkgs; [
