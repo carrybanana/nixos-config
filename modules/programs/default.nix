@@ -255,4 +255,7 @@
       github.copilot-chat # GitHub Copilot Chat
     ];
   };
+
+  # 启用 Yazi
+  programs.yazi.enable = true;
 }

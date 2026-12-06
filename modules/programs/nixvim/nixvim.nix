@@ -7,13 +7,20 @@
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
+    # 启用 wl-copy provider，NixVim 会自动把 wl-clipboard 加入环境
+    clipboard.providers.wl-copy.enable = true;
+
+    extraPackages = with pkgs; [
+      ripgrep
+    ];
 
     opts = {
       number = true; # 显示绝对行号
       relativenumber = true; # 同时显示相对行号（方便跳转）
       tabstop = 4; # 一个 <Tab> 字符在屏幕上显示的宽度为 4 个空格
       shiftwidth = 4; # 使用 >> 或 << 进行自动缩进时，移动的宽度为 4 个空格
-      expandtab = true; # 关键：将输入的 <Tab> 自动转换为空格
+      expandtab = true; # 将输入的 <Tab> 自动转换为空格
+      clipboard = "unnamedplus"; # 设置默认使用系统剪贴板寄存器
     };
 
     globals = {
@@ -71,7 +78,16 @@
       };
 
       # C++ 调试还需要 lldb 适配器，否则 CMakeDebug 仍不可用
-      dap.enable = true;
+      dap = {
+        enable = true;
+        adapters.servers.codelldb = {
+          port = 13000;
+          executable = {
+            command = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
+            args = [ "--port" "13000" ];
+          };
+        };
+      };
       dap-lldb.enable = true;
 
       cmake-tools = {
@@ -191,15 +207,4 @@
       }
     ];
   };
-
-  # 1. 启用 Yazi 本体
-  programs.yazi.enable = true;
-
-  # 2. 补全图片和 PDF 预览所需的核心依赖
-  environment.systemPackages = with pkgs; [
-    imagemagick # 图片处理
-    poppler # PDF 预览
-    resvg # SVG 预览
-    wl-clipboard # Wayland 必备的剪贴板工具
-  ];
 }
