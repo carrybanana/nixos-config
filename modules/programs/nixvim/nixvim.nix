@@ -104,24 +104,36 @@
         };
       };
 
-      # neo-tree 侧边栏文件树插件
-      neo-tree = {
+      # ==========================================
+      # ===== 文件管理器选择区 =====
+      # ==========================================
+
+      # 【已注释】neo-tree 左侧文件树 (如果你想换回来，把这段的 # 去掉，并注释掉下面的 yazi)
+      # neo-tree = {
+      #   enable = true;
+      #   callSetup = true;
+      #   settings = {
+      #     window = {
+      #       width = 30;
+      #       position = "left";
+      #     };
+      #     auto_open = {
+      #       enabled = true;
+      #     };
+      #   };
+      # };
+
+      # 【当前启用】yazi 极速预览浮窗
+      yazi = {
         enable = true;
-        # 必须加上这一行，否则 settings 不会生效
-        callSetup = true; 
         settings = {
-          window = {
-            width = 30;
-            position = "left";
-          };
-          # 启动 Neovim 时自动打开文件树（排除特定文件类型，避免启动时弹窗）
-          auto_open = {
-            enabled = true;
-            ignore_filetypes = [ "dashboard" "startify" "markdown" ];
-          };
+          # 设为 false：启动 nvim 时不自动弹窗，只在按快捷键时呼出
+          open_for_directories = false; 
         };
-      };
+      };    
     };
+    # 让 NixVim 自动安装 yazi 程序本体
+    # dependencies.yazi.enable = true;    
 
     # 快捷键
     keymaps = [
@@ -161,13 +173,32 @@
         options.desc = "Toggle Terminal";
       }
 
-      # 手动开关侧边栏文件树
+      # --- 文件管理器快捷键 ---
+      # 【已注释】原来 neo-tree 的快捷键
+      # {
+      #   key = "<leader>e";
+      #   mode = "n";
+      #   action = "<cmd>Neotree toggle<CR>";
+      #   options.desc = "切换文件树 (Neo-tree)";
+      # }
+
+      # 【当前启用】Yazi 快捷键（用习惯的 <leader>e 呼出）
       {
         key = "<leader>e";
         mode = "n";
-        action = "<cmd>Neotree toggle<CR>";
-        options.desc = "切换文件树 (Explorer)";
-      }
-    ];
+        action = "<cmd>Yazi<CR>";
+        options.desc = "呼出 Yazi 预览/找文件";
+      }    ];
   };
+
+  # 1. 启用 Yazi 本体
+  programs.yazi.enable = true;
+
+  # 2. 补全图片和 PDF 预览所需的核心依赖
+  environment.systemPackages = with pkgs; [
+    imagemagick # 图片处理
+    poppler     # PDF 预览
+    resvg       # SVG 预览
+    wl-clipboard # Wayland 必备的剪贴板工具
+  ];
 }
