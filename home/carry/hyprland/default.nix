@@ -1,4 +1,6 @@
-{ ... }:
+{
+  ...
+}:
 
 {
   home.file.hypr-config = {

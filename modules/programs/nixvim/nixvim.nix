@@ -17,9 +17,9 @@
     };
 
     globals = {
-      mapleader = " ";          # 空格键作为 Leader
-      loaded_netrw = 1;         # 新增：禁用 netrw
-      loaded_netrwPlugin = 1;   # 新增：禁用 netrw 插件
+      mapleader = " "; # 空格键作为 Leader
+      loaded_netrw = 1; # 新增：禁用 netrw
+      loaded_netrwPlugin = 1; # 新增：禁用 netrw 插件
     };
 
     # LSP：clangd 负责 C++ 智能；CMake 插件：构建、运行、调试的核心
@@ -128,12 +128,12 @@
         enable = true;
         settings = {
           # 设为 false：启动 nvim 时不自动弹窗，只在按快捷键时呼出
-          open_for_directories = false; 
+          open_for_directories = false;
         };
-      };    
+      };
     };
     # 让 NixVim 自动安装 yazi 程序本体
-    # dependencies.yazi.enable = true;    
+    # dependencies.yazi.enable = true;
 
     # 快捷键
     keymaps = [
@@ -188,7 +188,8 @@
         mode = "n";
         action = "<cmd>Yazi<CR>";
         options.desc = "呼出 Yazi 预览/找文件";
-      }    ];
+      }
+    ];
   };
 
   # 1. 启用 Yazi 本体
@@ -197,8 +198,8 @@
   # 2. 补全图片和 PDF 预览所需的核心依赖
   environment.systemPackages = with pkgs; [
     imagemagick # 图片处理
-    poppler     # PDF 预览
-    resvg       # SVG 预览
+    poppler # PDF 预览
+    resvg # SVG 预览
     wl-clipboard # Wayland 必备的剪贴板工具
   ];
 }
