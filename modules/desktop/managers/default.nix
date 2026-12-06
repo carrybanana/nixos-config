@@ -6,7 +6,7 @@
     # ./denial.nix
     # ./gnome.nix
     ./hyprland.nix
-    ./kde-plasma.nix
+    # ./kde-plasma.nix
     # ./niri.nix
     ./noctalia.nix
     # ./umbriel.nix
