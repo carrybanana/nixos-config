@@ -16,8 +16,11 @@
       expandtab = true; # 关键：将输入的 <Tab> 自动转换为空格
     };
 
-    # 空格键作为 Leader
-    globals.mapleader = " ";
+    globals = {
+      mapleader = " ";          # 空格键作为 Leader
+      loaded_netrw = 1;         # 新增：禁用 netrw
+      loaded_netrwPlugin = 1;   # 新增：禁用 netrw 插件
+    };
 
     # LSP：clangd 负责 C++ 智能；CMake 插件：构建、运行、调试的核心
     plugins = {
@@ -100,6 +103,24 @@
           };
         };
       };
+
+      # neo-tree 侧边栏文件树插件
+      neo-tree = {
+        enable = true;
+        # 必须加上这一行，否则 settings 不会生效
+        callSetup = true; 
+        settings = {
+          window = {
+            width = 30;
+            position = "left";
+          };
+          # 启动 Neovim 时自动打开文件树（排除特定文件类型，避免启动时弹窗）
+          auto_open = {
+            enabled = true;
+            ignore_filetypes = [ "dashboard" "startify" "markdown" ];
+          };
+        };
+      };
     };
 
     # 快捷键
@@ -138,6 +159,14 @@
         mode = "n";
         action = "<cmd>ToggleTerm<CR>";
         options.desc = "Toggle Terminal";
+      }
+
+      # 手动开关侧边栏文件树
+      {
+        key = "<leader>e";
+        mode = "n";
+        action = "<cmd>Neotree toggle<CR>";
+        options.desc = "切换文件树 (Explorer)";
       }
     ];
   };
