@@ -14,6 +14,8 @@
       noto-fonts-color-emoji
       noto-fonts-cjk-serif
 
+      source-code-pro
+
       # --------------------------
       # Maple Mono 字体套装（Wayland/高分屏首选 unhinted 版本）
       # 编辑器专用：纯代码等宽字体，无图标，更清爽
