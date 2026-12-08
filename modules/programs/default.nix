@@ -259,10 +259,5 @@
   # 启用 Yazi
   programs.yazi = {
     enable = true;
-    settings = {
-      yazi = {
-        show_hidden = true; # 默认显示隐藏文件
-      };
-    };
   };
 }
