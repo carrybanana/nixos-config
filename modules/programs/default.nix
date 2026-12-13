@@ -251,13 +251,13 @@
   # ======================
   # VSCode（图形编辑器）
   # ======================
-  programs.vscode = {
-    enable = true;
-    extensions = with pkgs.vscode-extensions; [
-      ms-ceintl.vscode-language-pack-zh-hans # 中文语言包
-      github.copilot-chat # GitHub Copilot Chat
-    ];
-  };
+  # programs.vscode = {
+  #   enable = true;
+  #   extensions = with pkgs.vscode-extensions; [
+  #     ms-ceintl.vscode-language-pack-zh-hans # 中文语言包
+  #     github.copilot-chat # GitHub Copilot Chat
+  #   ];
+  # };
 
   # 启用 Yazi
   programs.yazi = {
