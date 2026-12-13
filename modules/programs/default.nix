@@ -17,9 +17,12 @@
     git # 版本控制工具，代码管理必备
     tree # 以树形结构展示目录文件列表
     fastfetch # 系统信息展示工具（终端）
+
     unzip # 解压 zip 压缩包
     unrar # 解压 rar 压缩包
     _7zip-zstd # 解压 7z 压缩包
+    peazip
+
     cachix # Cachix 二进制缓存命令行客户端
     ffmpeg # 音视频转码/处理命令行工具
     libva # VA-API 视频硬件加速库
