@@ -17,6 +17,7 @@
     git # 版本控制工具，代码管理必备
     tree # 以树形结构展示目录文件列表
     fastfetch # 系统信息展示工具（终端）
+    efibootmgr
 
     unzip # 解压 zip 压缩包
     unrar # 解压 rar 压缩包
