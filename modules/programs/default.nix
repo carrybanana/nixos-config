@@ -18,6 +18,7 @@
     tree # 以树形结构展示目录文件列表
     fastfetch # 系统信息展示工具（终端）
     efibootmgr
+    e2fsprogs
 
     unzip # 解压 zip 压缩包
     unrar # 解压 rar 压缩包
