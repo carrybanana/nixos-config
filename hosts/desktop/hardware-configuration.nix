@@ -29,22 +29,89 @@
   fileSystems."/" = {
     device = "/dev/mapper/cryptroot";
     fsType = "btrfs";
-    options = [ "subvol=@" ];
+    options = [
+      "subvol=@"
+      "compress=zstd"
+      "noatime"
+      "discard=async"
+    ];
   };
 
   boot.initrd.luks.devices."cryptroot".device =
     "/dev/disk/by-uuid/03396845-8d86-43fe-9835-a2bb199f826c";
 
+  fileSystems."/home" = {
+    device = "/dev/mapper/cryptroot";
+    fsType = "btrfs";
+    options = [
+      "subvol=@home"
+      "compress=zstd"
+      "noatime"
+      "discard=async"
+    ];
+  };
+
   fileSystems."/nix" = {
     device = "/dev/mapper/cryptroot";
     fsType = "btrfs";
-    options = [ "subvol=@nix" ];
+    options = [
+      "subvol=@nix"
+      "compress=zstd"
+      "noatime"
+      "discard=async"
+    ];
+  };
+
+  fileSystems."/root" = {
+    device = "/dev/mapper/cryptroot";
+    fsType = "btrfs";
+    options = [
+      "subvol=@root"
+      "compress=zstd"
+      "noatime"
+      "discard=async"
+    ];
+  };
+
+  fileSystems."/var/cache" = {
+    device = "/dev/mapper/cryptroot";
+    fsType = "btrfs";
+    options = [
+      "subvol=@cache"
+      "noatime"
+      "discard=async"
+    ];
   };
 
   fileSystems."/var/log" = {
     device = "/dev/mapper/cryptroot";
     fsType = "btrfs";
-    options = [ "subvol=@log" ];
+    options = [
+      "subvol=@log"
+      "noatime"
+      "discard=async"
+    ];
+  };
+
+  fileSystems."/srv" = {
+    device = "/dev/mapper/cryptroot";
+    fsType = "btrfs";
+    options = [
+      "subvol=@srv"
+      "compress=zstd"
+      "noatime"
+      "discard=async"
+    ];
+  };
+
+  fileSystems."/tmp" = {
+    device = "/dev/mapper/cryptroot";
+    fsType = "btrfs";
+    options = [
+      "subvol=@tmp"
+      "noatime"
+      "discard=async"
+    ];
   };
 
   fileSystems."/boot" = {
@@ -54,36 +121,6 @@
       "fmask=0022"
       "dmask=0022"
     ];
-  };
-
-  fileSystems."/root" = {
-    device = "/dev/mapper/cryptroot";
-    fsType = "btrfs";
-    options = [ "subvol=@root" ];
-  };
-
-  fileSystems."/home" = {
-    device = "/dev/mapper/cryptroot";
-    fsType = "btrfs";
-    options = [ "subvol=@home" ];
-  };
-
-  fileSystems."/srv" = {
-    device = "/dev/mapper/cryptroot";
-    fsType = "btrfs";
-    options = [ "subvol=@srv" ];
-  };
-
-  fileSystems."/tmp" = {
-    device = "/dev/mapper/cryptroot";
-    fsType = "btrfs";
-    options = [ "subvol=@tmp" ];
-  };
-
-  fileSystems."/var/cache" = {
-    device = "/dev/mapper/cryptroot";
-    fsType = "btrfs";
-    options = [ "subvol=@cache" ];
   };
 
   swapDevices = [ ];
