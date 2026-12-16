@@ -79,6 +79,7 @@
           modules = [
             ./hosts/${name}/configuration.nix
             ./hosts/${name}/hardware-configuration.nix
+            ./hosts/${name}/custom.nix
             ./modules/default.nix
             inputs.home-manager.nixosModules.home-manager
             {

@@ -27,37 +27,19 @@
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/051561d1-c97d-4318-a6a5-3680888485cc";
     fsType = "btrfs";
-    options = [
-      "subvol=root"
-      "compress=zstd"
-      "x-initrd.mount"
-      "discard=async"
-      "noatime"
-      "commit=120"
-    ];
+    options = [ "subvol=root" ];
   };
 
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/051561d1-c97d-4318-a6a5-3680888485cc";
     fsType = "btrfs";
-    options = [
-      "subvol=home"
-      "compress=zstd"
-      "discard=async"
-      "noatime"
-    ];
+    options = [ "subvol=home" ];
   };
 
   fileSystems."/nix" = {
     device = "/dev/disk/by-uuid/051561d1-c97d-4318-a6a5-3680888485cc";
     fsType = "btrfs";
-    options = [
-      "subvol=nix"
-      "noatime"
-      "compress=zstd"
-      "x-initrd.mount"
-      "discard=async"
-    ];
+    options = [ "subvol=nix" ];
   };
 
   fileSystems."/boot" = {
@@ -72,13 +54,11 @@
   swapDevices = [
     {
       device = "/dev/disk/by-uuid/dbded80d-0887-4c30-a025-a0d847038af5";
-      options = [ "discard" ];
     }
   ];
 
   networking.useDHCP = lib.mkDefault true;
 
-  #   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }
