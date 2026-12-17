@@ -30,3 +30,6 @@ require("permissions")
 
 -- 窗口与工作区规则（禁止窗口最大化、修复 XWayland 拖拽、特定窗口浮动等）
 require("rules")
+
+-- 全局概览
+require("scrolloverview")
