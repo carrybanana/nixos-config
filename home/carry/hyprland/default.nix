@@ -23,14 +23,14 @@ in
     enable = true;
     configType = "lua"; # 关键
 
-    plugins = [
-      inputs.scrolloverview.packages.${system}.default
-    ];
+    # plugins = [
+    #   inputs.scrolloverview.packages.${system}.default
+    # ];
 
     extraLuaFiles = {
       # 入口文件
-      defalut = {
-        content = ./hypr/default.lua;
+      init = {
+        content = ./hypr/init.lua;
         autoLoad = false;
       };
 
@@ -65,10 +65,6 @@ in
       };
       rules = {
         content = ./hypr/rules.lua;
-        autoLoad = false;
-      };
-      scrolloverview = {
-        content = ./hypr/scrolloverview.lua;
         autoLoad = false;
       };
     };

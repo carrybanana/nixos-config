@@ -32,12 +32,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    scrolloverview = {
-      url = "github:yayuuu/hyprland-scroll-overview";
-      inputs.hyprland.follows = "hyprland"; # ← 关键
-      inputs.nixpkgs.follows = "nixpkgs"; # 建议跟随，避免多份 nixpkgs
-    };
-
     # denial = {
     #   url = "github:denialwm/denial";
     # };
