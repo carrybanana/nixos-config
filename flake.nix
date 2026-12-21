@@ -19,9 +19,9 @@
       url = "github:noctalia-dev/noctalia/cachix";
     };
 
-    # umbriel = {
-    #   url = "github:noctalia-dev/umbriel/cachix";
-    # };
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
 
     # niri = {
     #   url = "github:YaLTeR/niri";
@@ -38,7 +38,6 @@
 
     agenix = {
       url = "github:ryantm/agenix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catppuccin = {
@@ -94,7 +93,8 @@
                 imports = homeModules;
               };
             }
-            # inputs.umbriel.nixosModules.default
+            inputs.noctalia.nixosModules.default
+            inputs.umbriel.nixosModules.default
             # inputs.denial.nixosModules.default
             inputs.agenix.nixosModules.age
             inputs.catppuccin.nixosModules.catppuccin

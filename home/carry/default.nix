@@ -6,7 +6,7 @@
     ./kitty
     # ./niri
     ./noctalia
-    # ./umbriel
+    ./umbriel
     inputs.catppuccin.homeModules.catppuccin
   ];
 

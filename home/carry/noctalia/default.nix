@@ -1,13 +1,19 @@
 {
+  inputs,
   ...
 }:
 
 {
+  # 直接在这里导入 Noctalia 的 Home Manager 模块
+  imports = [
+    inputs.noctalia.homeModules.default
+  ];
+
   programs.noctalia = {
     enable = true;
 
     # 建议开启，让 Noctalia 作为 systemd 用户服务自启动
-    # systemd.enable = true;
+    systemd.enable = true;
 
     settings = {
       idle = {

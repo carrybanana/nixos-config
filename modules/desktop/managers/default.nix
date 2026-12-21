@@ -9,6 +9,6 @@
     # ./kde-plasma.nix
     # ./niri.nix
     ./noctalia.nix
-    # ./umbriel.nix
+    ./umbriel.nix
   ];
 }
