@@ -661,7 +661,7 @@ action = "overview-open"
 # 未聚焦的窗口变为 85% 不透明
 [[window_rule]]
 match.is_focused = false
-opacity = 0.8
+opacity = 0.6
 
 # 聚焦的窗口恢复完全不透明
 [[window_rule]]
