@@ -23,6 +23,10 @@
       url = "github:noctalia-dev/umbriel/cachix";
     };
 
+    clash-verge = {
+      url = "github:zhouzhinian/clash-verge-nix";
+    };
+
     # niri = {
     #   url = "github:YaLTeR/niri";
     # };

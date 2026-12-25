@@ -4,13 +4,11 @@
 }:
 
 {
-  # Clash Verge 代理客户端
+  imports = [ inputs.clash-verge.nixosModules.default ];
   programs.clash-verge = {
     enable = true;
-    autoStart = false;
-    group = "wheel";
-    tunMode = true;
     serviceMode = true;
+    tunMode = true;
   };
 
   # V2RayA代理服务
