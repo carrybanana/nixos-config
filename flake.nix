@@ -15,6 +15,10 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
+    flclash-nix = {
+      url = "github:YeFaDa/flclash-nix";
+    };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
     };
@@ -22,10 +26,6 @@
     umbriel = {
       url = "github:noctalia-dev/umbriel/cachix";
     };
-
-    # clash-verge = {
-    #   url = "github:zhouzhinian/clash-verge-nix";
-    # };
 
     # niri = {
     #   url = "github:YaLTeR/niri";
@@ -97,18 +97,18 @@
                 imports = homeModules;
               };
             }
+
+            inputs.flclash-nix.nixosModules.default
+            {
+              programs.flclash = {
+                enable = true;
+                tunMode = true;
+                # owner = "your-user";  # 系统里只有一个 isNormalUser 时会自动推断
+              };
+            }
+
             inputs.noctalia.nixosModules.default
             inputs.umbriel.nixosModules.default
-
-            # inputs.clash-verge.nixosModules.default
-            # {
-            #   programs.clash-verge = {
-            #     enable = true;
-            #     serviceMode = true;
-            #     tunMode = true;
-            #   };
-            # }
-
             # inputs.denial.nixosModules.default
             inputs.agenix.nixosModules.age
             inputs.catppuccin.nixosModules.catppuccin
