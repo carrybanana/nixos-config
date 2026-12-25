@@ -27,10 +27,10 @@
     #   url = "github:YaLTeR/niri";
     # };
 
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # hyprland = {
+    #   url = "github:hyprwm/Hyprland";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # denial = {
     #   url = "github:denialwm/denial";

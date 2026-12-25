@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./hyprland
+    # ./hyprland
     ./kitty
     # ./niri
     ./noctalia
