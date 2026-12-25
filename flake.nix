@@ -23,9 +23,9 @@
       url = "github:noctalia-dev/umbriel/cachix";
     };
 
-    clash-verge = {
-      url = "github:zhouzhinian/clash-verge-nix";
-    };
+    # clash-verge = {
+    #   url = "github:zhouzhinian/clash-verge-nix";
+    # };
 
     # niri = {
     #   url = "github:YaLTeR/niri";
@@ -99,6 +99,16 @@
             }
             inputs.noctalia.nixosModules.default
             inputs.umbriel.nixosModules.default
+
+            # inputs.clash-verge.nixosModules.default
+            # {
+            #   programs.clash-verge = {
+            #     enable = true;
+            #     serviceMode = true;
+            #     tunMode = true;
+            #   };
+            # }
+
             # inputs.denial.nixosModules.default
             inputs.agenix.nixosModules.age
             inputs.catppuccin.nixosModules.catppuccin
