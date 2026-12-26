@@ -15,9 +15,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    flclash-nix = {
-      url = "github:YeFaDa/flclash-nix";
-    };
+    clash-verge.url = "github:zhouzhinian/clash-verge-nix";
 
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
@@ -98,12 +96,12 @@
               };
             }
 
-            inputs.flclash-nix.nixosModules.default
+            inputs.clash-verge.nixosModules.default
             {
-              programs.flclash = {
+              programs.clash-verge = {
                 enable = true;
+                serviceMode = true;
                 tunMode = true;
-                # owner = "your-user";  # 系统里只有一个 isNormalUser 时会自动推断
               };
             }
 
