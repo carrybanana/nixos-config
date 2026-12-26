@@ -55,7 +55,7 @@
     # opencode # AI 编码助手（TUI）
     # claude-code
     # codex
-    # deepseek-harness
+    deepseek-harness
 
     # ==============================================
     # 安卓设备管理（命令行）

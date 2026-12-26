@@ -15,8 +15,6 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    clash-verge.url = "github:zhouzhinian/clash-verge-nix";
-
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
     };
@@ -93,15 +91,6 @@
               };
               home-manager.users.${username} = {
                 imports = homeModules;
-              };
-            }
-
-            inputs.clash-verge.nixosModules.default
-            {
-              programs.clash-verge = {
-                enable = true;
-                serviceMode = true;
-                tunMode = true;
               };
             }
 
